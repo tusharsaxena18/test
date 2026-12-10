@@ -2,10 +2,14 @@ import express from "express";
 import mainRouters from "./routes/mainRouters";
 import {dbConn} from "./config/dbConfig";
 import { testConnection } from "./config/pgPool";
+import cors from "cors";
 
-const PORT = 3000;
+const PORT = 8000;
 
 const app = express();
+app.use(cors({
+  origin: 'http://localhost:3000'
+}));
 app.use(express.json());
 
 app.get("/", (req, res) => {
@@ -14,7 +18,7 @@ app.get("/", (req, res) => {
 
 app.use("/api", mainRouters);
 
-testConnection().then(() => {
+dbConn().then(() => {
     app.listen(PORT, () => {
         console.log(`Server is running on port ${PORT}`);
     });

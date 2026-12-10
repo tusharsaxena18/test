@@ -1,8 +1,8 @@
 import Link from "next/link";
 
 async function getUsers() {
-  const res = await fetch("http://localhost:3000/api/users", {
-    cache: "no-store",
+  const res = await fetch("http://localhost:8000/api/users/findall", {
+    next: { revalidate: 10 }
   });
   return res.json();
 }
